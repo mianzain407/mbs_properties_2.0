@@ -45,7 +45,7 @@ export function AdvisoryModel() {
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-navy dark:text-ivory font-manrope">
-              Our 4-Stage Investment Safety Filter
+              How We Protect Your Capital
             </h2>
           </Reveal>
           <Reveal delay={0.2}>

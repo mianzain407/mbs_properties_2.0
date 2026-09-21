@@ -7,30 +7,30 @@ export function AdvisoryModel() {
     {
       num: '01',
       icon: FileCheck2,
-      title: 'Title & Municipal Due Diligence',
-      subtitle: 'Zero Legal Ambiguity',
-      desc: 'Direct examination of revenue records (Fard, Intiqal), LDA / Cantonment / Bahria building sanction approvals, and mortgage encumbrance certificates.',
+      title: 'Land Title & Municipal Approvals',
+      subtitle: 'Zero Legal Risk',
+      desc: 'Direct examination of official land revenue records (Fard, Intiqal / Registry), building approvals (LDA, Cantonment, Bahria Town), and mortgage-free non-encumbrance certificates.',
     },
     {
       num: '02',
       icon: HardHat,
-      title: 'Engineering & Velocity Audits',
-      subtitle: 'Physical Reality Check',
-      desc: 'Structural engineering peer review and physical milestone inspections on-site, ensuring developer construction pacing matches contractual schedules.',
+      title: 'Engineering & Construction Velocity',
+      subtitle: 'On-Time Delivery Audit',
+      desc: 'Physical on-site milestone inspections and structural engineering reviews, ensuring the developer’s actual construction pacing strictly matches contractual timelines.',
     },
     {
       num: '03',
       icon: Landmark,
-      title: 'SBP & RDA Repatriation Architecture',
-      subtitle: 'Sovereign Compliance',
-      desc: 'Structuring capital inflows through Roshan Digital Account or certified State Bank banking rails, guaranteeing clean future capital repatriation upon exit.',
+      title: 'Secure Banking & Direct Wire Transfers',
+      subtitle: '100% Documented Channels',
+      desc: 'Full facilitation for direct bank wire transfers, official developer escrow accounts, and Roshan Digital Accounts (RDA)—guaranteeing 100% documented capital and seamless legal repatriation back abroad.',
     },
     {
       num: '04',
       icon: LineChart,
-      title: 'Asset Management & Yield Governance',
-      subtitle: 'Long-Term Preservation',
-      desc: 'Post-handover tenant covenant vetting, corporate lease negotiations with multi-year rent escalations, and portfolio liquidity management.',
+      title: 'Asset Management & Rental Yields',
+      subtitle: 'Long-Term Wealth Protection',
+      desc: 'End-to-end post-handover leasing advisory, corporate tenant vetting, multi-year lease contracts with annual rent escalations, and portfolio liquidity management.',
     },
   ];
 
@@ -40,17 +40,17 @@ export function AdvisoryModel() {
         <div className="max-w-3xl mb-16">
           <Reveal>
             <span className="text-xs uppercase tracking-[0.2em] font-semibold text-gold">
-              Fiduciary Framework
+              Investment Protection Framework
             </span>
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-navy dark:text-ivory font-manrope">
-              Institutional Due Diligence Lifecycle
+              Our 4-Stage Investment Safety Filter
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
             <p className="mt-4 text-base sm:text-lg text-neutral-600 dark:text-neutral-300 font-light leading-relaxed">
-              Every investment represented by MBS Properties undergoes a structured four-stage governance filter designed to protect domestic and overseas capital.
+              Every property represented by MBS Properties undergoes a rigorous four-stage verification filter designed to protect domestic and overseas capital.
             </p>
           </Reveal>
         </div>

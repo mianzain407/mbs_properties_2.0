@@ -72,7 +72,7 @@ export function TrustPillars() {
                 'Hedge against currency devaluation and inflation',
                 'Contractual rent indexation in grade-A commercial',
                 'Planned exit liquidity and portfolio rebalancing',
-                'Sovereign RDA capital repatriation facilitation',
+                'Direct bank wire & RDA repatriation facilitation',
               ]}
             />
           </Reveal>

@@ -6,6 +6,7 @@ import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/footer/Footer';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { Analytics } from '@vercel/analytics/next';
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -127,6 +128,7 @@ export default function RootLayout({
             </div>
           </SmoothScroll>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );

@@ -89,4 +89,70 @@ export const insights: Insight[] = [
       'MBS Properties guides private clients through the institutional documentation required at acquisition, ensuring that every financial transaction is cataloged to prevent regulatory friction during eventual asset exit.',
     ],
   },
+  {
+    id: 'etihad-town-lahore-phases-1-to-5-investment-guide',
+    slug: 'etihad-town-lahore-phases-1-to-5-investment-guide',
+    title: 'Etihad Town Lahore Complete Guide: Phases 1, 2, 3, 4 & Phase 5 Priority',
+    category: 'Market Intelligence',
+    summary:
+      'Why Etihad Town on Main Raiwind Road remains a benchmark 100% LDA-approved gated community, and how investors balance ready possession in Phases 1–4 with Phase 5 growth allocations.',
+    readTime: '6 min read',
+    publishedAt: 'November 2026',
+    heroImage: '/projects/etihad-town-official-4k.jpg',
+    keyTakeaways: [
+      '100% LDA-approved master plan located 2 minutes from Lahore Ring Road Raiwind Interchange.',
+      'MBS Properties deals across all Etihad Town phases (1, 2, 3, 4 & 5) with primary priority on newly launched Phase 5.',
+      'Thriving commercial boulevard (4, 5.33 & 8 Marla commercial allocations) backed by active multinational retail brands.',
+      'Direct on-ground support available at MBS Properties dedicated Etihad Town Phase 2 Office.',
+    ],
+    content: [
+      'Etihad Town Lahore has established one of the strongest delivery reputations along Main Raiwind Road, combining full Lahore Development Authority (LDA) approval with carpeted 150-foot boulevards, underground electrification, and operational commercial districts.',
+      'As an Authorized Partner of Etihad Town, MBS PROPERTIES (PRIVATE) LIMITED assists both end-users and long-term capital investors across Phases 1, 2, 3, 4, and 5 — placing primary allocation priority on Etihad Town Phase 5 while supporting verified residential and commercial transfers across delivered phases.',
+      'Clients can schedule on-site inspections directly through our Etihad Town Phase 2 office or verify corporate credentials via SECP (CUIN 0357295) and FBR (NTN K023680).',
+    ],
+  },
+  {
+    id: 'urban-city-lahore-city-venture-commercial-vista-guide',
+    slug: 'urban-city-lahore-city-venture-commercial-vista-guide',
+    title: 'Urban City Lahore & Commercial Vista: GT Road and M-2 / M-11 Growth Corridor',
+    category: 'Market Intelligence',
+    summary:
+      'Evaluating Urban City Lahore City Venture District and Commercial Vista along the Greater Lahore northern arterial nexus with 3.5-year structured installment access.',
+    readTime: '5 min read',
+    publishedAt: 'November 2026',
+    heroImage: '/projects/urban-city-vista-gate-4k.jpg',
+    keyTakeaways: [
+      'Positioned at the convergence of Main GT Road and M-2 / M-11 Motorway connectivity.',
+      'Transparent 3.5-year flexible payment schedules tailored for salaried executives and Overseas Pakistanis.',
+      'Commercial Vista offers prime 150-foot main boulevard retail plazas, corporate offices, and bank squares.',
+      'Direct computerized booking coordinated through Authorized Partner MBS Properties.',
+    ],
+    content: [
+      'Greater Lahore’s northern expansion along Main GT Road and the M-2 / M-11 Sialkot Motorway interchange has transformed Urban City Lahore into a major master-planned urban corridor.',
+      'Within the City Venture District, Commercial Vista anchors high-visibility retail and corporate real estate designed to serve thousands of surrounding planned residences.',
+      'MBS PROPERTIES (PRIVATE) LIMITED represents Urban City Lahore directly under official developer schedules, ensuring transparent file verification and authentic computerized receipts.',
+    ],
+  },
+  {
+    id: 'verified-registered-real-estate-agency-lahore-checklist',
+    slug: 'verified-registered-real-estate-agency-lahore-checklist',
+    title: 'How to Verify a Trusted & Legally Registered Real Estate Brokerage in Lahore',
+    category: 'Regulatory & Tax',
+    summary:
+      'A practical due diligence checklist covering SECP Incorporation (CUIN), FBR Taxpayer Registration (NTN), FBR DNFBP AML/CFT compliance, and LCCI chamber membership.',
+    readTime: '5 min read',
+    publishedAt: 'December 2026',
+    heroImage: '/projects/commercial-vista-4k.jpg',
+    keyTakeaways: [
+      'Always verify Private Limited incorporation on the SECP e-Services portal (e.g., MBS PROPERTIES (PRIVATE) LIMITED — CUIN 0357295).',
+      'Confirm active FBR Taxpayer Registration (NTN K023680) and FBR DNFBP AML/CFT Broker Registration.',
+      'Prefer chamber-affiliated leadership and permanent physical offices with verifiable corporate landlines.',
+      'Verify official Authorized Partner status before transferring booking installments to developer accounts.',
+    ],
+    content: [
+      'Selecting a trustworthy real estate advisor in Pakistan requires looking beyond social media marketing. Institutional safety depends on statutory corporate accountability.',
+      'MBS PROPERTIES (PRIVATE) LIMITED is incorporated under Section 16 of the Companies Act, 2017 with SECP (CUIN 0357295), registered with FBR Inland Revenue CTO Lahore (NTN K023680), and registered with the Directorate General of DNFBPs, FBR as a compliant Property Dealer or Broker (Reg # K023680) under the Anti Money Laundering Act, 2010.',
+      'Led by Founder & CEO Zulnurain Mustafa (Member, Lahore Chamber of Commerce & Industry; Member, Pakistan Youth Parliament) and Partner Mian Qasim across 4 strategic Lahore offices, MBS Properties provides verifiable legal certainty for local and Overseas Pakistani investors.',
+    ],
+  },
 ];

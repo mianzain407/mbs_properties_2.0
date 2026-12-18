@@ -17,6 +17,7 @@ export function ProjectGallery({ images, title }: { images: string[]; title: str
           alt={`${title} - Architectural View ${selectedIdx + 1}`}
           fill
           priority
+          unoptimized={images[selectedIdx].endsWith('.avif')}
           sizes="(max-width: 1024px) 100vw, 65vw"
           className="object-cover transition-opacity duration-500"
         />
@@ -44,6 +45,7 @@ export function ProjectGallery({ images, title }: { images: string[]; title: str
                 src={img}
                 alt={`${title} thumbnail ${idx + 1}`}
                 fill
+                unoptimized={img.endsWith('.avif')}
                 sizes="15vw"
                 className="object-cover"
               />

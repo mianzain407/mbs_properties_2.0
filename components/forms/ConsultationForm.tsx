@@ -10,13 +10,30 @@ interface ConsultationFormProps {
   className?: string;
 }
 
+const TARGET_ALLOCATION_OPTIONS = [
+  { value: 'Burj Quaid (82-Storey Skyscraper)', label: 'Burj Quaid (82-Storey Skyscraper — ABS)' },
+  { value: 'Pearl One Courtyard (Luxury Residential)', label: 'Pearl One Courtyard (Luxury Residential — ABS)' },
+  { value: 'Pearl One Tower (Commercial Office)', label: 'Pearl One Tower (Corporate & Commercial — ABS)' },
+  { value: 'Urban City Lahore (City Venture, Oasis, Tech & Fest)', label: 'Urban City Lahore (Venture, Oasis, Tech & Fest)' },
+  { value: 'Etihad Town Lahore (Phase 5 Priority & Phases 1-4)', label: 'Etihad Town Lahore (Phase 5 Priority & Phases 1–4)' },
+  { value: 'Commercial Real Estate (Vista, Etihad & Plazas)', label: 'Commercial Real Estate (Commercial Vista, Etihad & Plazas)' },
+  { value: 'ABS Developers Portfolio Consultation', label: 'General ABS Developers Portfolio Consultation' },
+  { value: 'Bespoke Portfolio Advisory', label: 'Bespoke Real Estate Advisory' },
+];
+
 export function ConsultationForm({ defaultProject, className = '' }: ConsultationFormProps) {
+  const initialProject = defaultProject || TARGET_ALLOCATION_OPTIONS[0].value;
+  const projectOptions =
+    defaultProject && !TARGET_ALLOCATION_OPTIONS.some((o) => o.value === defaultProject)
+      ? [{ value: defaultProject, label: defaultProject }, ...TARGET_ALLOCATION_OPTIONS]
+      : TARGET_ALLOCATION_OPTIONS;
+
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
     phone: '',
     country: 'Pakistan',
-    investmentInterest: defaultProject || 'Pearl One Courtyard (Luxury Residential)',
+    investmentInterest: initialProject,
     capitalBracket: 'Official Payment Plan Inquiry',
     investorType: 'Overseas Pakistani' as ConsultationRequest['investorType'],
     message: '',
@@ -26,6 +43,7 @@ export function ConsultationForm({ defaultProject, className = '' }: Consultatio
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [referenceId, setReferenceId] = useState('');
+  const [whatsappDispatchUrl, setWhatsappDispatchUrl] = useState('');
   const [apiError, setApiError] = useState('');
 
   const validate = () => {
@@ -62,8 +80,16 @@ export function ConsultationForm({ defaultProject, className = '' }: Consultatio
       const data = await res.json();
 
       if (res.ok && data.success) {
-        setIsSuccess(true);
+        const waFallback = `https://wa.me/${contactDetails.companyWhatsapp}?text=${encodeURIComponent(
+          `Assalam-o-Alaikum MBS Properties (Ref: ${data.referenceId})\nName: ${formData.fullName.trim()}\nPhone: ${formData.phone.trim()}\nEmail: ${formData.email.trim()}\nCountry: ${formData.country}\nProfile: ${formData.investorType}\nProject: ${formData.investmentInterest}\nDetails: ${formData.message.trim() || 'Private consultation request'}`
+        )}`;
+        const finalWaUrl = data.whatsappUrl || waFallback;
         setReferenceId(data.referenceId);
+        setWhatsappDispatchUrl(finalWaUrl);
+        setIsSuccess(true);
+        if (typeof window !== 'undefined') {
+          window.open(finalWaUrl, '_blank', 'noopener,noreferrer');
+        }
       } else {
         setApiError(data.error || 'Submission failed. Please connect directly via WhatsApp.');
       }
@@ -102,7 +128,7 @@ export function ConsultationForm({ defaultProject, className = '' }: Consultatio
                 email: '',
                 phone: '',
                 country: 'Pakistan',
-                investmentInterest: defaultProject || 'Pearl One Courtyard (Luxury Residential)',
+                investmentInterest: initialProject,
                 capitalBracket: 'Official Payment Plan Inquiry',
                 investorType: 'Overseas Pakistani',
                 message: '',
@@ -113,13 +139,16 @@ export function ConsultationForm({ defaultProject, className = '' }: Consultatio
             Submit Another Request
           </button>
           <a
-            href={`https://wa.me/${contactDetails.whatsappNumber}?text=Hello%20Zulnurain%20Mustafa,%20I%20just%20submitted%20advisory%20inquiry%20reference%20${referenceId}`}
+            href={
+              whatsappDispatchUrl ||
+              `https://wa.me/${contactDetails.companyWhatsapp}?text=Hello%20MBS%20Properties,%20I%20just%20submitted%20advisory%20inquiry%20reference%20${referenceId}`
+            }
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded bg-gold text-navy-950 hover:bg-gold-400 transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded bg-[#25D366] text-white hover:bg-[#1EBE5D] transition-colors shadow-sm"
           >
             <MessageSquare className="w-3.5 h-3.5" />
-            Fast-Track on WhatsApp
+            Send on WhatsApp ({contactDetails.companyMobileDisplay})
           </a>
         </div>
       </div>
@@ -207,7 +236,7 @@ export function ConsultationForm({ defaultProject, className = '' }: Consultatio
             type="tel"
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-            placeholder="e.g. +92 310 7193796 or +971 50 123 4567"
+            placeholder="e.g. +92 320 7000699 or +971 50 123 4567"
             className={`w-full px-3.5 py-2.5 text-sm rounded bg-ivory/50 dark:bg-navy-950 border ${
               errors.phone ? 'border-red-500' : 'border-black/10 dark:border-white/10'
             } text-navy dark:text-ivory placeholder:text-neutral-400 focus:outline-none focus:border-gold transition-colors`}
@@ -271,10 +300,11 @@ export function ConsultationForm({ defaultProject, className = '' }: Consultatio
             onChange={(e) => setFormData({ ...formData, investmentInterest: e.target.value })}
             className="w-full px-3.5 py-2.5 text-sm rounded bg-ivory/50 dark:bg-navy-950 border border-black/10 dark:border-white/10 text-navy dark:text-ivory focus:outline-none focus:border-gold transition-colors"
           >
-            <option value="Pearl One Courtyard (Luxury Residential)">Pearl One Courtyard (Luxury Residential)</option>
-            <option value="Pearl One Tower (Commercial Office)">Pearl One Tower (Corporate & Commercial)</option>
-            <option value="ABS Developers Portfolio Consultation">General ABS Developers Portfolio Consultation</option>
-            <option value="Bespoke Portfolio Advisory">Bespoke Real Estate Advisory</option>
+            {projectOptions.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
           </select>
         </div>
       </div>

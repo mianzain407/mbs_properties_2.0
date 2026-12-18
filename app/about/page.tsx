@@ -4,16 +4,20 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PageHeader } from '@/components/hero/PageHeader';
 import { CheckCircle2, MessageSquare, ArrowUpRight, ChevronRight } from 'lucide-react';
-import { contactDetails } from '@/data/navigation';
+import { contactDetails, legalCredentials } from '@/data/navigation';
 import { Reveal } from '@/components/motion/Reveal';
+import { DynamicYouTubeSlot } from '@/components/media/DynamicYouTubeSlot';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'About the Firm | Leadership, Governance & Philosophy',
   description:
-    'Learn about MBS Properties: an institutional real estate advisory firm in Lahore, Pakistan, led by Founder & CEO Zulnurain Mustafa (+92 310 7193796) and Partner & Co-Founder Mian Qasim (+92 320 4802271). Authorized Partner of ABS Developers.',
+    'Learn about MBS Properties: an institutional real estate advisory firm in Lahore, Pakistan, led by Founder & CEO Zulnurain Mustafa (Member, Lahore Chamber of Commerce & Industry; Member, Pakistan Youth Parliament) and Partner & Co-Founder Mian Qasim. Authorized Partner of ABS Developers, Urban City Lahore, and Etihad Town.',
   keywords: [
     'About MBS Properties',
     'Zulnurain Mustafa Founder MBS',
+    'Zulnurain Mustafa Lahore Chamber of Commerce',
     'Mian Qasim Partner MBS',
     'MBS Properties Leadership',
     'ABS Developers Authorized Partner Lahore',
@@ -258,23 +262,22 @@ export default function AboutPage() {
                   MBS Properties • Lahore, Pakistan
                 </p>
                 <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 font-light leading-relaxed">
-                  Headquartered in Lahore, Zulnurain Mustafa oversees strategic investment mandates across landmark ABS Developers portfolios, wealth preservation, and Overseas Pakistani capital advisory.
+                  Headquartered in Lahore, Zulnurain Mustafa (Member, Lahore Chamber of Commerce & Industry) oversees strategic investment mandates across landmark ABS Developers portfolios, wealth preservation, commercial acquisitions, and Overseas Pakistani capital advisory.
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-black/5 dark:border-white/10 flex flex-wrap items-center gap-3 text-xs">
+              <div className="mt-6 pt-4 border-t border-black/5 dark:border-white/10 flex flex-wrap items-center gap-2.5 text-xs">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-gold/15 border border-gold/40 text-gold-700 dark:text-gold font-bold text-[10px] tracking-wide uppercase">
+                  Member, Lahore Chamber of Commerce
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-black/5 dark:bg-white/10 text-neutral-600 dark:text-neutral-300 font-semibold text-[10px] tracking-wide uppercase">
+                  Member, Pakistan Youth Parliament
+                </span>
                 <a
-                  href={`tel:${contactDetails.phonePrimary}`}
-                  className="font-mono font-semibold text-navy dark:text-ivory hover:text-gold transition-colors"
-                >
-                  {contactDetails.phoneDisplay}
-                </a>
-                <span className="text-neutral-300 dark:text-white/20">•</span>
-                <a
-                  href={`https://wa.me/${contactDetails.whatsappNumber}`}
+                  href={`https://wa.me/${contactDetails.companyWhatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-emerald-600 dark:text-emerald-400 font-medium hover:underline"
+                  className="text-emerald-600 dark:text-emerald-400 font-medium hover:underline text-xs"
                 >
                   WhatsApp Direct →
                 </a>
@@ -317,6 +320,28 @@ export default function AboutPage() {
               </div>
             </div>
           </div>
+
+          {/* Registered Corporate Credentials Banner */}
+          <div className="mt-8 max-w-4xl mx-auto p-6 rounded-sm bg-white dark:bg-navy-900 border border-gold/40 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="text-xs space-y-1">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
+                Statutory Registration &amp; Compliance
+              </p>
+              <p className="font-bold text-navy dark:text-ivory text-sm">
+                {legalCredentials.legalEntityName}
+              </p>
+              <p className="text-neutral-600 dark:text-neutral-300">
+                SECP CUIN: <strong className="font-mono">{legalCredentials.secpCuin}</strong> ({legalCredentials.incorporationDateDisplay}) &bull; FBR NTN &amp; DNFBP Broker Reg #: <strong className="font-mono">{legalCredentials.fbrNtn}</strong>
+              </p>
+            </div>
+            <Link
+              href="/credentials"
+              className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-gold text-navy-950 text-xs font-bold uppercase tracking-wider hover:bg-gold-400 transition-colors"
+            >
+              <span>Verify Legal Credentials</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -329,17 +354,36 @@ export default function AboutPage() {
                 06 — Strategic Collaboration
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy dark:text-ivory font-manrope">
-                Authorized Partner of ABS Developers
+                Authorized Partner of 3 Premier Developers
               </h2>
               <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-300 font-light leading-relaxed">
-                MBS Properties works with selected ABS Developers opportunities, helping clients assess development track records, locations, payment structures and investment suitability.
+                MBS Properties is an Authorized Channel Partner of ABS Developers, Urban City Lahore, and Etihad Town — helping clients assess development track records, locations, payment structures and investment suitability across all three portfolios.
               </p>
+              <div className="mt-5 p-4 rounded bg-black/5 dark:bg-white/5 border border-gold/20">
+                <p className="text-xs uppercase tracking-wider font-semibold text-gold mb-2">
+                  Authorized Partner:
+                </p>
+                <ul className="space-y-1.5 text-xs text-neutral-700 dark:text-neutral-200">
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                    <span className="font-medium">ABS Developers</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                    <span className="font-medium">Urban City Lahore</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                    <span className="font-medium">Etihad Town</span>
+                  </li>
+                </ul>
+              </div>
               <div className="mt-8">
                 <Link
-                  href="/abs-developers"
+                  href="/projects"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded bg-gold text-navy-950 text-xs font-bold uppercase tracking-wider hover:bg-gold-400 transition-colors shadow-sm"
                 >
-                  <span>Explore ABS Opportunities</span>
+                  <span>Explore Authorized Portfolios</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -359,6 +403,13 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <DynamicYouTubeSlot
+        slotKey="world-of-mbs"
+        eyebrow="World of MBS Official Video"
+        heading="Inside World of MBS Properties — Vision, Trust & Advisory"
+        sectionClassName="py-14 bg-ivory dark:bg-[#071522] transition-colors"
+      />
 
       {/* End CTA: Make Your Next Property Decision With Better Information */}
       <section className="py-20 sm:py-28 bg-[#0B1F33] text-ivory text-center">

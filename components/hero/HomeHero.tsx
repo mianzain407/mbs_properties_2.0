@@ -1,266 +1,129 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, MessageSquare, ShieldCheck, Award, Building2, Sparkles } from 'lucide-react';
+import { ArrowUpRight, MessageSquare } from 'lucide-react';
 import { contactDetails } from '@/data/navigation';
 import { Reveal } from '../motion/Reveal';
 
 export function HomeHero() {
-  const [showDetails, setShowDetails] = useState(false);
-
   return (
-    <section className="relative min-h-[92vh] sm:min-h-screen flex items-center justify-center pt-28 pb-12 overflow-hidden bg-navy-950 text-ivory">
-      {/* Background Weather & Atmospheric Twilight Clouds Visual */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
+    <section className="relative h-screen min-h-[750px] flex flex-col items-center justify-center overflow-hidden bg-[#040810] text-white">
+
+      {/* Full-bleed background image with cinematic gradient */}
+      <div className="absolute inset-0 z-0">
         <Image
           src="/hero/weather-sky.jpg"
-          alt="Breathtaking Twilight Sunset Weather Sky"
+          alt="MBS Properties - Luxury Architectural Skyline"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-center scale-102"
         />
-        {/* Dark navy gradient overlay: Solid midnight navy on left for pristine typography legibility, fading into dramatic twilight sunset sky on right */}
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-950/10" />
-        {/* Atmospheric top and bottom vignettes */}
-        <div className="absolute inset-0 bg-gradient-to-b from-navy-950/60 via-transparent to-navy-950/90" />
+        {/* Trump.com signature dark vignette overlays */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050B14] via-[#050B14]/65 to-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-[#050B14]/90" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col justify-between min-h-[75vh]">
-        {/* Main 2-Column Hero Grid: Editorial Text on Left, Full-Height Burj Quaid Skyscraper on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch pt-2 sm:pt-4 pb-0">
-          
-          {/* Left Column: Institutional Value Proposition */}
-          <div className="lg:col-span-7 xl:col-span-6 flex flex-col justify-center py-6 sm:py-10 text-center sm:text-left z-10">
-            <Reveal delay={0.1} direction="down">
-              {/* Institutional Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/40 bg-gold/10 backdrop-blur-md text-gold text-xs font-semibold uppercase tracking-[0.2em] mb-6">
-                <Award className="w-3.5 h-3.5 text-gold" />
-                <span>{contactDetails.partnerStatus}</span>
-              </div>
-            </Reveal>
+      {/* Centered Hero Content */}
+      <div className="relative z-10 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 w-full max-w-5xl mx-auto pt-16 sm:pt-20">
 
-            {/* Cinematic Headline */}
-            <Reveal delay={0.2} direction="up">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-ivory font-manrope leading-[1.06]">
-                Architectural Gravitas. <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-ivory via-gold-200 to-gold font-normal font-serif italic">
-                  Fiduciary Precision.
-                </span>
-              </h1>
-            </Reveal>
-
-            {/* Subtitle & Value Promise */}
-            <Reveal delay={0.3} direction="up">
-              <p className="mt-5 text-sm sm:text-base md:text-lg text-ivory/80 max-w-xl font-light leading-relaxed">
-                Led by Founder & CEO <strong className="text-ivory font-medium">{contactDetails.founderAndCeo}</strong> and {contactDetails.partnerTitle} <strong className="text-ivory font-medium">{contactDetails.partnerName}</strong>, MBS Properties advises high-value investors and Overseas Pakistanis on vetted allocations across landmark ABS Developers projects—headlined by <span className="text-gold font-medium">Burj Quaid</span> (Pakistan&apos;s 82-Storey Tallest Skyscraper), <span className="text-gold font-medium">Pearl One Courtyard</span>, and <span className="text-gold font-medium">Pearl One Tower</span>.
-              </p>
-            </Reveal>
-
-            {/* Dual CTAs: Explore + WhatsApp Advisor (Without phone number) */}
-            <Reveal delay={0.4} direction="up">
-              <div className="mt-8 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 max-w-lg mx-auto sm:mx-0">
-                <Link
-                  href="/projects"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded bg-gold text-navy-950 text-xs font-bold uppercase tracking-[0.16em] hover:bg-gold-400 transition-all duration-300 shadow-md group"
-                >
-                  <span>Explore Opportunities</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-
-                {/* WhatsApp Advisor — Number removed per request */}
-                <a
-                  href={`https://wa.me/${contactDetails.whatsappNumber}?text=Hello%20MBS%20Properties,%20I%20would%20like%20to%20schedule%20an%20investment%20consultation.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded border border-white/20 bg-white/5 backdrop-blur-md text-ivory text-xs font-semibold uppercase tracking-[0.16em] hover:border-gold hover:text-gold hover:bg-gold/5 transition-all duration-300 group"
-                >
-                  <MessageSquare className="w-4 h-4 text-gold transition-transform duration-200 group-hover:scale-110" />
-                  <span>WhatsApp Advisor</span>
-                </a>
-              </div>
-            </Reveal>
+        {/* Top Authorized Kicker Badge */}
+        <Reveal delay={0.1} direction="down">
+          <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 px-4 py-1.5 mb-6 border border-[#C8A45D]/60 bg-[#050B14]/80 backdrop-blur-md rounded-full shadow-lg">
+            <span className="text-[#C8A45D] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C8A45D] animate-pulse" />
+              Authorized Partner:
+            </span>
+            <ul className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-white/90 text-[10px] sm:text-[11px] font-medium tracking-wide">
+              <li className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C8A45D] shrink-0 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                <span>ABS Developers</span>
+              </li>
+              <li className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C8A45D] shrink-0 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                <span>Urban City Lahore</span>
+              </li>
+              <li className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C8A45D] shrink-0 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                <span>Etihad Town</span>
+              </li>
+            </ul>
           </div>
+        </Reveal>
 
-          {/* Right Column: Full-Cover Burj Quaid Skyscraper — 100% Uncropped, Clean, Moved Upward with Small Margin from Top */}
-          <div className="lg:col-span-5 xl:col-span-6 relative flex flex-col justify-end self-stretch -mt-10 sm:-mt-14 lg:-mt-22 xl:-mt-26 pt-2 sm:pt-4">
-            <Reveal delay={0.25} direction="left" className="w-full h-full flex items-end">
-              <div 
-                className="relative w-full h-[520px] sm:h-[620px] lg:h-[740px] xl:h-[820px] 2xl:h-[880px] flex items-end justify-center lg:justify-end group cursor-pointer select-none"
-                onClick={() => setShowDetails((prev) => !prev)}
-              >
-                {/* Architectural Tag on Top of Image — Appears ONLY ON HOVER (Clean view by default per user request) */}
-                <div className={`absolute top-2 sm:top-3 z-30 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-950/90 border border-gold/50 text-gold text-[10px] sm:text-xs uppercase font-extrabold tracking-[0.2em] backdrop-blur-md shadow-2xl pointer-events-none transition-all duration-300 ${
-                  showDetails 
-                    ? 'opacity-100 translate-y-0' 
-                    : 'opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0'
-                }`}>
-                  <Sparkles className="w-3.5 h-3.5 text-gold shrink-0 animate-pulse" />
-                  <span>Tallest Building of Pakistan</span>
-                </div>
+        {/* Monumental Headline — Trump.com Brand Style */}
+        <Reveal delay={0.2} direction="up">
+          <h1 className="font-manrope font-black text-white uppercase tracking-[0.1em] text-5xl sm:text-7xl md:text-8xl lg:text-9xl leading-none mb-3 drop-shadow-[0_4px_30px_rgba(0,0,0,0.8)]">
+            MBS PROPERTIES
+          </h1>
+        </Reveal>
 
-                {/* Official Burj Quaid Picture — 100% Full Uncropped Image Covering the Area */}
-                <div className="relative w-full h-full">
-                  <Image
-                    src="/projects/burj-quaid-snug.png"
-                    alt="Burj Quaid - Pakistan's Tallest Skyscraper by ABS Developers"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                    className="object-contain object-bottom filter drop-shadow-[0_25px_60px_rgba(0,0,0,0.95)] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                  />
-                  {/* Subtle soft bottom melt into ground base */}
-                  <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-navy-950 via-navy-950/30 to-transparent pointer-events-none" />
-                </div>
+        {/* Luxury Gold Serif Italic Sub-Headline */}
+        <Reveal delay={0.3} direction="up">
+          <p className="font-serif italic text-[#C8A45D] text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-normal mb-6 drop-shadow-md">
+            The Pinnacle of Real Estate Advisory
+          </p>
+        </Reveal>
 
-                {/* Default Hint Badge: Visible only when NOT hovered */}
-                <div className={`absolute bottom-5 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-950/85 border border-gold/30 text-gold text-[10px] uppercase font-bold tracking-[0.18em] backdrop-blur-md shadow-lg transition-opacity duration-300 pointer-events-none ${
-                  showDetails ? 'opacity-0' : 'opacity-85 group-hover:opacity-0'
-                }`}>
-                  <Sparkles className="w-3 h-3 text-gold animate-pulse" />
-                  <span>Hover to View Burj Quaid Details</span>
-                </div>
+        {/* Fiduciary Corporate Subtitle */}
+        <Reveal delay={0.4} direction="up">
+          <p className="text-white/75 text-sm sm:text-base md:text-lg font-light leading-relaxed max-w-2xl mb-10 drop-shadow-sm">
+            Institutional real estate advisory led by{' '}
+            <strong className="text-white font-medium">{contactDetails.founderAndCeo}</strong>
+            {' '}({contactDetails.founderMembership}) and Partner &amp; Co-Founder{' '}
+            <strong className="text-white font-medium">{contactDetails.partnerName}</strong>
+            . Direct developer covenants across Pakistan&apos;s most iconic developments.
+          </p>
+        </Reveal>
 
-                {/* Hover-Activated Editorial Details Overlay — Shows ONLY when hovered or tapped */}
-                <div 
-                  className={`absolute inset-0 z-30 flex flex-col justify-end p-6 sm:p-8 bg-gradient-to-t from-navy-950/98 via-navy-950/85 to-transparent backdrop-blur-[2px] transition-all duration-500 ease-out ${
-                    showDetails 
-                      ? 'opacity-100 pointer-events-auto' 
-                      : 'opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto'
-                  }`}
-                >
-                  <div className={`space-y-3.5 text-left transition-transform duration-500 ease-out ${
-                    showDetails ? 'translate-y-0' : 'translate-y-4 group-hover:translate-y-0'
-                  }`}>
-                    {/* Eyebrow Tag */}
-                    <div className="flex items-center gap-2 text-gold text-xs uppercase font-bold tracking-[0.22em]">
-                      <Sparkles className="w-3.5 h-3.5 text-gold shrink-0" />
-                      <span>Newly Launched • Pakistan&apos;s Tallest Tower</span>
-                    </div>
-
-                    {/* Title & Height Stack */}
-                    <div>
-                      <div className="flex flex-wrap items-baseline gap-3">
-                        <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black text-ivory tracking-tight font-manrope drop-shadow-md">
-                          BURJ QUAID
-                        </h3>
-                        <span className="text-sm sm:text-base font-serif italic text-gold font-normal">
-                          82 Storeys • 941 Ft
-                        </span>
-                      </div>
-
-                      <p className="mt-2 text-xs sm:text-sm text-white/85 font-light leading-relaxed max-w-md">
-                        ABS Developers&apos; historic national landmark in DHA City on the M-9 Motorway axis. Twin architectural towers with skybridge, branded residences, corporate sky offices, and 6-year staged Shariah plan.
-                      </p>
-                    </div>
-
-                    {/* Metric Indicators */}
-                    <div className="flex flex-wrap items-center gap-4 text-xs pt-1">
-                      <div className="flex items-center gap-1.5 text-white/90">
-                        <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
-                        <span className="font-semibold text-ivory">941 Feet</span>
-                        <span className="text-white/60">(82 Floors)</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-white/90">
-                        <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
-                        <span className="font-semibold text-ivory">DHA City</span>
-                        <span className="text-white/60">(M-9 Axis)</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-white/90">
-                        <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
-                        <span className="font-semibold text-gold">6-Year Plan</span>
-                      </div>
-                    </div>
-
-                    {/* Action Link Button */}
-                    <div className="pt-2">
-                      <Link
-                        href="/projects/burj-quaid"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-gradient-to-r from-gold-500 via-gold to-gold-400 text-navy-950 font-bold text-xs uppercase tracking-[0.14em] hover:brightness-110 transition-all shadow-[0_4px_20px_rgba(200,164,93,0.35)]"
-                      >
-                        <span>Explore Burj Quaid Allocation</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </Reveal>
-          </div>
-        </div>
-
-        {/* Fiduciary Pillars Bar */}
+        {/* Dual Luxury Action Buttons — Centered */}
         <Reveal delay={0.5} direction="up">
-          <div className="mt-8 pt-6 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
-            <div className="flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-              <div>
-                <p className="text-xs uppercase tracking-wider text-gold-300 font-semibold">
-                  Trust First
-                </p>
-                <p className="text-xs text-white/70 mt-0.5 font-light">
-                  Direct Developer Allotment & Clean Title
-                </p>
-              </div>
-            </div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-12 sm:mb-16 w-full max-w-md mx-auto sm:max-w-none">
+            <Link
+              href="/projects"
+              className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-9 py-4 bg-[#C8A45D] hover:bg-[#d4b47a] text-[#050B14] font-black text-xs uppercase tracking-[0.22em] transition-all duration-300 shadow-[0_4px_25px_rgba(200,164,93,0.45)] hover:shadow-[0_6px_35px_rgba(200,164,93,0.65)] group"
+            >
+              <span>Explore Portfolios</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </Link>
 
-            <div className="flex items-start gap-3">
-              <Building2 className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-              <div>
-                <p className="text-xs uppercase tracking-wider text-gold-300 font-semibold">
-                  ABS Developers
-                </p>
-                <p className="text-xs text-white/70 mt-0.5 font-light">
-                  Authorized Partner • Official Payment Plans
-                </p>
-              </div>
-            </div>
+            <a
+              href={`https://wa.me/${contactDetails.companyWhatsapp}?text=Hello%20MBS%20Properties,%20I%20would%20like%20to%20schedule%20a%20private%20consultation.`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-9 py-4 border border-white/40 hover:border-[#C8A45D] bg-black/40 hover:bg-[#C8A45D]/10 text-white hover:text-[#C8A45D] font-bold text-xs uppercase tracking-[0.22em] transition-all duration-300 backdrop-blur-md group"
+            >
+              <MessageSquare className="w-4 h-4 text-[#C8A45D] transition-transform duration-200 group-hover:scale-110" />
+              <span>Private Consultation</span>
+            </a>
+          </div>
+        </Reveal>
 
-            <div className="flex items-start gap-3">
-              <Award className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-              <div>
-                <p className="text-xs uppercase tracking-wider text-gold-300 font-semibold">
-                  Overseas Desk
-                </p>
-                <p className="text-xs text-white/70 mt-0.5 font-light">
-                  RDA & Remittance Compliance Support
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <div className="relative w-8 h-6 shrink-0">
-                <Image
-                  src="/brand/mbs-logo-white.png"
-                  alt="MBS"
-                  fill
-                  className="object-contain"
-                />
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-wider text-gold-300 font-semibold">
-                  Lahore Principal Base
-                </p>
-                <p className="text-xs text-white/70 mt-0.5 font-light">
-                  On-Ground Physical Verification
-                </p>
-              </div>
-            </div>
+        {/* Ticker / Stats Bar */}
+        <Reveal delay={0.6} direction="up">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-white/85 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] pt-4 border-t border-white/10">
+            <span>3 Authorized Developers</span>
+            <span className="text-[#C8A45D]">•</span>
+            <span>Burj Quaid (82 Storeys)</span>
+            <span className="text-[#C8A45D]">•</span>
+            <span>Urban City Lahore</span>
+            <span className="text-[#C8A45D]">•</span>
+            <span>Etihad Town</span>
+            <span className="text-[#C8A45D]">•</span>
+            <span>Overseas Client Desk</span>
           </div>
         </Reveal>
       </div>
 
-      {/* Reference-Style Scroll Indicator */}
-      <div className="absolute bottom-3 left-6 sm:left-12 z-20 hidden md:flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase text-white/50 font-medium pointer-events-none">
-        <div className="w-4 h-6 rounded-full border border-white/30 flex items-start justify-center p-0.5">
-          <div className="w-1 h-1.5 rounded-full bg-gold animate-bounce" />
+      {/* Trump.com Minimal Centered Scroll Indicator */}
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 pointer-events-none">
+        <span className="text-[9px] tracking-[0.3em] uppercase text-white/40 font-semibold">Scroll</span>
+        <div className="w-4 h-7 rounded-full border border-white/30 flex items-start justify-center p-1">
+          <div className="w-1 h-2 rounded-full bg-[#C8A45D] animate-bounce" />
         </div>
-        <span>Scroll</span>
       </div>
     </section>
   );
 }
-

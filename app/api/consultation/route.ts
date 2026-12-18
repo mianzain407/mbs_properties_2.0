@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server';
+import { contactDetails } from '@/data/navigation';
+import { getSupabaseClient, isSupabaseConfigured } from '@/lib/supabase';
 
 export async function POST(request: Request) {
   try {
@@ -15,7 +17,6 @@ export async function POST(request: Request) {
       message,
     } = body;
 
-    // Server-side validation
     if (!fullName || typeof fullName !== 'string' || fullName.trim().length < 2) {
       return NextResponse.json(
         { success: false, error: 'Please enter a valid full name (minimum 2 characters).' },
@@ -45,35 +46,64 @@ export async function POST(request: Request) {
       );
     }
 
-    // Sanitized record representation for advisory triage
-    const consultationRecord = {
-      id: `mbs_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-      receivedAt: new Date().toISOString(),
-      fullName: fullName.trim(),
-      email: email.trim().toLowerCase(),
-      phone: phone.trim(),
-      country: country.trim(),
-      investmentInterest: investmentInterest || 'Institutional Real Estate',
-      capitalBracket: capitalBracket || 'Private Allocation',
-      investorType: investorType || 'High-Net-Worth Investor',
-      message: message ? message.trim().slice(0, 2000) : 'Private consultation request initiated.',
-    };
+    const cleanName = fullName.trim();
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanPhone = phone.trim();
+    const cleanCountry = country.trim();
+    const cleanInterest = (investmentInterest || 'Institutional Real Estate').toString().trim();
+    const cleanBracket = (capitalBracket || 'Official Payment Plan Inquiry').toString().trim();
+    const cleanInvestorType = (investorType || 'Overseas Pakistani').toString().trim();
+    const cleanMessage = message
+      ? message.toString().trim().slice(0, 2000)
+      : 'Private consultation request initiated.';
 
-    // Log structured entry for auditability (avoiding secret leaks)
-    console.log('[MBS Advisory Lead Ingestion]', {
-      id: consultationRecord.id,
-      timestamp: consultationRecord.receivedAt,
-      country: consultationRecord.country,
-      interest: consultationRecord.investmentInterest,
-      investorType: consultationRecord.investorType,
-    });
+    const referenceId = `mbs_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+
+    if (isSupabaseConfigured()) {
+      try {
+        const supabase = getSupabaseClient();
+        const { error: dbError } = await supabase.from('consultation_leads').insert({
+          reference_id: referenceId,
+          full_name: cleanName,
+          email: cleanEmail,
+          phone: cleanPhone,
+          country: cleanCountry,
+          investor_type: cleanInvestorType,
+          investment_interest: cleanInterest,
+          capital_bracket: cleanBracket,
+          message: cleanMessage,
+          status: 'New',
+        });
+        if (dbError) {
+          console.error('[Consultation Supabase Insert Warning]', dbError.message);
+        }
+      } catch (dbErr) {
+        console.error('[Consultation Supabase Exception]', dbErr);
+      }
+    }
+
+    const whatsappSummary = [
+      `Assalam-o-Alaikum MBS Properties (Ref: ${referenceId})`,
+      `Name: ${cleanName}`,
+      `Phone / WhatsApp: ${cleanPhone}`,
+      `Email: ${cleanEmail}`,
+      `Country: ${cleanCountry}`,
+      `Investor Profile: ${cleanInvestorType}`,
+      `Target Allocation: ${cleanInterest}`,
+      `Details: ${cleanMessage}`,
+    ].join('\n');
+
+    const whatsappUrl = `https://wa.me/${contactDetails.companyWhatsapp}?text=${encodeURIComponent(
+      whatsappSummary
+    )}`;
 
     return NextResponse.json(
       {
         success: true,
-        referenceId: consultationRecord.id,
+        referenceId,
+        whatsappUrl,
         message:
-          'Your advisory inquiry has been registered with the MBS Properties Private Client Desk. A senior partner will contact you shortly.',
+          'Your advisory inquiry has been saved and prepared for direct WhatsApp dispatch (+92 320 7000699).',
       },
       { status: 200 }
     );

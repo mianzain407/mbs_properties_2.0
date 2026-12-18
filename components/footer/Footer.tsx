@@ -2,12 +2,19 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Shield, ChevronRight, Mail, Phone, MapPin, Globe, Award, MessageSquare } from 'lucide-react';
-import { primaryNavLinks, contactDetails } from '@/data/navigation';
+import { usePathname } from 'next/navigation';
+import { Shield, ChevronRight, Mail, Phone, MapPin, Globe, MessageSquare } from 'lucide-react';
+import { primaryNavLinks, contactDetails, legalCredentials } from '@/data/navigation';
 import { MBSBrandLogo } from '../navigation/MBSBrandLogo';
 import { SocialLinks } from '../social/SocialLinks';
+import { LahoreOfficesInteractiveShowcase } from '../locations/LahoreOfficesInteractiveShowcase';
 
 export function Footer() {
+  const pathname = usePathname();
+
+  // On the home page, only the full-screen hero mosaic is shown (no scroll, no footer)
+  if (pathname === '/') return null;
+
   return (
     <footer className="bg-[#071522] text-ivory border-t border-gold/20 pt-16 sm:pt-20 pb-12 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -25,13 +32,10 @@ export function Footer() {
             </div>
           </div>
 
+          {/* Core Values Badge */}
           <div className="flex flex-wrap items-center gap-3 text-xs">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded border border-gold/40 bg-gold/10 text-gold font-medium">
-              <Award className="w-3.5 h-3.5 text-gold" />
-              <span>{contactDetails.partnerStatus}</span>
-            </span>
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded border border-white/10 text-white/70">
-              <Shield className="w-3.5 h-3.5 text-gold" />
+              <Shield className="w-3.5 h-3.5 text-gold shrink-0" />
               <span>Trust First • Investment Second • Growth Third</span>
             </span>
           </div>
@@ -44,12 +48,22 @@ export function Footer() {
             <h3 className="text-xs tracking-wider text-gold font-semibold mb-4">
               Executive Leadership
             </h3>
-            <div className="mb-3 space-y-2">
+            <div className="mb-3 space-y-3">
               <div>
                 <p className="text-sm font-bold text-ivory">{contactDetails.founderAndCeo}</p>
-                <p className="text-xs text-gold font-light">{contactDetails.founderTitle} • {contactDetails.phoneDisplay}</p>
+                <p className="text-xs text-gold font-light">{contactDetails.founderTitle}</p>
+                <ul className="mt-1.5 space-y-1 text-[11px] text-white/60">
+                  <li className="flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
+                    <span>Member, Lahore Chamber of Commerce</span>
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
+                    <span>Member, Pakistan Youth Parliament</span>
+                  </li>
+                </ul>
               </div>
-              <div>
+              <div className="pt-2 border-t border-white/10">
                 <p className="text-sm font-bold text-ivory">{contactDetails.partnerName}</p>
                 <p className="text-xs text-gold font-light">{contactDetails.partnerTitle} • {contactDetails.partnerPhoneDisplay}</p>
               </div>
@@ -57,14 +71,15 @@ export function Footer() {
             <p className="text-xs text-white/70 leading-relaxed font-light">
               MBS Properties serves high-value Pakistani investors and Overseas Pakistanis with institutional real estate advisory, title verification, and vetted project allocations.
             </p>
-            <div className="mt-4 pt-3 border-t border-white/10 text-xs text-white/50 space-y-0.5">
-              <p>Location: {contactDetails.location}</p>
-              <p className="text-gold mt-0.5">{contactDetails.partnerStatus}</p>
+            <div className="mt-4 pt-3 border-t border-white/10 text-xs text-white/50">
+              <p className="text-[10px] text-white/40">
+                Landline: {contactDetails.landlineDisplay} • WhatsApp: {contactDetails.companyWhatsappDisplay}
+              </p>
             </div>
           </div>
 
-          {/* Col 2: Navigation Links */}
-          <div>
+          {/* Col 2: Navigation Links (hidden on mobile view) */}
+          <div className="hidden md:block">
             <h3 className="text-xs tracking-wider text-gold font-semibold mb-4">
               Navigation
             </h3>
@@ -83,26 +98,40 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Investor Desks */}
+          {/* Col 3: Authorized Partners */}
           <div>
             <h3 className="text-xs tracking-wider text-gold font-semibold mb-4">
-              Advisory Desks
+              Authorized Partners
             </h3>
-            <div className="space-y-4 text-xs">
-              <div className="border-l-2 border-gold/50 pl-3">
-                <p className="font-semibold text-ivory tracking-wide">Principal Advisory Office</p>
-                <p className="text-white/70 mt-0.5">{contactDetails.location}</p>
-                <p className="text-white/50 text-xs mt-0.5">Bahria Town Commercial Axis, Lahore</p>
+            <div className="space-y-3.5 text-xs">
+              <div className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 mt-1.5 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                <div>
+                  <p className="font-semibold text-ivory tracking-wide">ABS Developers</p>
+                  <p className="text-white/70 text-[11px] mt-0.5">Pearl One Courtyard • Pearl One Tower • Burj Quaid</p>
+                  <p className="text-gold/80 text-[10px] mt-0.5">Official Authorized Partner</p>
+                </div>
               </div>
-              <div className="border-l-2 border-gold/50 pl-3">
-                <p className="font-semibold text-ivory tracking-wide">Specialized Non-Resident Desk</p>
-                <p className="text-white/70 mt-0.5">The Overseas Pakistani Concierge</p>
-                <p className="text-white/50 text-xs mt-0.5">London • Dubai • New York • Riyadh Remote Conveyance</p>
+              <div className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 mt-1.5 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                <div>
+                  <p className="font-semibold text-ivory tracking-wide">Urban City Lahore</p>
+                  <p className="text-white/70 text-[11px] mt-0.5">Commercial Vista &amp; Smart City Master Plan</p>
+                  <p className="text-gold/80 text-[10px] mt-0.5">Authorized Channel Partner</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 mt-1.5 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                <div>
+                  <p className="font-semibold text-ivory tracking-wide">Etihad Town</p>
+                  <p className="text-white/70 text-[11px] mt-0.5">Phase 5 Priority • Phases 1, 2, 3, 4 &amp; 5</p>
+                  <p className="text-gold/80 text-[10px] mt-0.5">Authorized Channel Partner</p>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Col 4: Direct Contact matching Reference */}
+          {/* Col 4: Direct Contact */}
           <div>
             <h3 className="text-xs tracking-wider text-gold font-semibold mb-4">
               Direct Contact
@@ -114,14 +143,22 @@ export function Footer() {
                   {contactDetails.location}
                 </span>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-gold shrink-0 translate-y-[0.5px]" />
-                <a
-                  href={`tel:${contactDetails.phonePrimary}`}
-                  className="hover:text-gold transition-colors font-mono leading-none"
-                >
-                  {contactDetails.phoneDisplay}
-                </a>
+              <div className="flex items-start gap-2.5">
+                <Phone className="w-4 h-4 text-gold shrink-0 mt-0.5" />
+                <div className="flex flex-col gap-0.5">
+                  <a
+                    href={`tel:${contactDetails.companyMobile}`}
+                    className="hover:text-gold transition-colors font-mono leading-none"
+                  >
+                    Mobile: {contactDetails.companyMobileDisplay}
+                  </a>
+                  <a
+                    href="tel:04236438442"
+                    className="hover:text-gold transition-colors font-mono leading-none text-white/60"
+                  >
+                    Landline: {contactDetails.landlineDisplay}
+                  </a>
+                </div>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-gold shrink-0 translate-y-[0.5px]" />
@@ -155,7 +192,7 @@ export function Footer() {
 
             <div className="mt-5">
               <a
-                href={`https://wa.me/${contactDetails.whatsappNumber}?text=Hello%20Zulnurain%20Mustafa,%20I%20would%20like%20to%20consult%20on%20MBS%20Properties%20portfolio.`}
+                href={`https://wa.me/${contactDetails.companyWhatsapp}?text=Hello%20MBS%20Properties,%20I%20would%20like%20to%20consult%20on%20your%20portfolio.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 text-xs font-bold tracking-wider rounded bg-gold text-navy-950 hover:bg-gold-400 transition-colors shadow-sm"
@@ -167,35 +204,63 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Regulatory & Compliance Disclaimers */}
-        <div className="pt-8 border-t border-white/10 text-xs text-white/50 leading-relaxed space-y-2.5">
-          <p>
-            <strong className="text-white/70">Fiduciary Disclosure:</strong> MBS Properties (led by Zulnurain Mustafa — Founder & CEO, and Mian Qasim — Partner & Co-Founder) is an independent real estate advisory and investment consultancy based in Lahore, Pakistan. We serve as an Authorized Partner of ABS Developers, facilitating transparent client representation, official payment plans, and on-ground site verification. Real estate investments involve developmental, market, and liquidity factors; MBS Properties does not guarantee fixed financial returns or speculative profit rates.
-          </p>
-          <p>
-            <strong className="text-white/70">ABS Developers Representation:</strong> Pearl One Courtyard and Pearl One Tower are developed and constructed by ABS Developers. MBS Properties provides authorized client representation, advisory due diligence, and verified allotment coordination under official developer terms.
-          </p>
+        {/* Strategic Locations Interactive Lahore Map (Mobile & Desktop) */}
+        <div className="pb-12">
+          <LahoreOfficesInteractiveShowcase compact={true} />
+        </div>
+
+        {/* Concise Trust & Compliance Bullets */}
+        <div className="pt-8 border-t border-white/10">
+          <ul className="space-y-2 text-xs text-white/65 leading-relaxed">
+            <li className="flex items-start gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 mt-1.5 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+              <span>
+                <strong className="text-white/90">{legalCredentials.legalEntityName}</strong> — SECP Incorporated (CUIN: <span className="text-gold font-mono">{legalCredentials.secpCuin}</span>) &bull; FBR NTN &amp; DNFBP AML/CFT Registered Broker (<span className="text-gold font-mono">{legalCredentials.fbrNtn}</span>).
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 mt-1.5 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+              <span>
+                <strong className="text-white/90">Authorized Partner:</strong> Official representation for ABS Developers, Etihad Town (Phases 1–5, Priority Phase 5) &amp; Urban City Lahore across 4 Lahore offices.
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 mt-1.5 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+              <span>
+                <strong className="text-white/90">Safe Direct-to-Developer Protocol:</strong> Verified documentation, official developer receipts &amp; SBP/RDA compliant banking channels.
+              </span>
+            </li>
+          </ul>
         </div>
 
         {/* Bottom Copyright */}
         <div className="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 gap-4">
           <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
-            <p>© {new Date().getFullYear()} {contactDetails.brandName}. All Rights Reserved.</p>
-            <span className="hidden sm:inline text-white/20">•</span>
+            <p>&copy; {new Date().getFullYear()} {legalCredentials.legalEntityName}. All Rights Reserved.</p>
+            <span className="hidden sm:inline text-white/20">&bull;</span>
             <SocialLinks variant="footer" className="scale-90 origin-left" />
           </div>
-          <div className="flex flex-wrap items-center sm:justify-end gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-center sm:justify-end gap-x-5 gap-y-2">
+            <Link href="/credentials" className="hover:text-gold transition-colors text-gold/80 font-medium">
+              SECP &amp; FBR Verification
+            </Link>
+            <Link href="/etihad-town" className="hover:text-gold transition-colors">
+              Etihad Town
+            </Link>
+            <Link href="/urban-city-lahore" className="hover:text-gold transition-colors">
+              Urban City Lahore
+            </Link>
             <Link href="/about" className="hover:text-gold transition-colors">
-              Founder & Philosophy
-            </Link>
-            <Link href="/investment" className="hover:text-gold transition-colors">
-              Advisory Framework
-            </Link>
-            <Link href="/abs-developers" className="hover:text-gold transition-colors">
-              ABS Developers Synergy
+              About Firm
             </Link>
             <Link href="/contact" className="hover:text-gold transition-colors">
               Contact Desk
+            </Link>
+            <Link href="/privacy-policy" className="hover:text-gold transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-gold transition-colors">
+              Terms of Service
             </Link>
           </div>
         </div>

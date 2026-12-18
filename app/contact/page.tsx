@@ -1,22 +1,27 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { PageHeader } from '@/components/hero/PageHeader';
 import { ConsultationForm } from '@/components/forms/ConsultationForm';
-import { internationalDesks, contactDetails } from '@/data/navigation';
-import { Phone, Mail, MessageSquare, Clock, Globe, Share2 } from 'lucide-react';
+import { contactDetails, legalCredentials } from '@/data/navigation';
+import { Phone, Mail, MessageSquare, Clock, Globe, Share2, ShieldCheck, ArrowUpRight } from 'lucide-react';
 import { SocialLinks } from '@/components/social/SocialLinks';
+import { DynamicYouTubeSlot } from '@/components/media/DynamicYouTubeSlot';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: "Contact Advisory Desk | Let's Discuss Your Next Property Decision",
   description:
-    'Initiate a confidential consultation regarding your next property decision with Founder & CEO Zulnurain Mustafa (+92 310 7193796), Partner & Co-Founder Mian Qasim (+92 320 4802271), and the MBS Properties advisory team in Lahore, Pakistan.',
+    'Initiate a confidential consultation with MBS Properties — Authorized Partners of ABS Developers, Urban City Lahore & Etihad Town. Contact Partner Mian Qasim (+92 320 7000691) or the company line (+92 320 7000699 / 042-36438442).',
   keywords: [
     'Contact MBS Properties',
     'MBS Properties Phone Number',
-    'Zulnurain Mustafa WhatsApp',
     'Mian Qasim Contact',
     'Lahore Real Estate Consultation',
     'Overseas Pakistani Property Help Desk',
+    'Urban City Lahore Authorized Partner',
+    'Etihad Town Authorized Partner',
   ],
   alternates: {
     canonical: 'https://www.mbsproperties.co/contact',
@@ -24,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact Advisory Desk | MBS Properties",
     description:
-      'Direct contact channels for Founder & CEO Zulnurain Mustafa and Partner & Co-Founder Mian Qasim. Schedule a confidential property investment consultation.',
+      'Direct contact channels for MBS Properties advisory team. Authorized Partners of ABS Developers, Urban City Lahore & Etihad Town.',
     url: 'https://www.mbsproperties.co/contact',
     images: [{ url: '/hero/weather-sky.jpg', width: 1376, height: 768, alt: 'Contact MBS Properties Advisory Desk' }],
   },
@@ -36,7 +41,7 @@ export default function ContactPage() {
       <PageHeader
         category="Private Engagement"
         title="Let's Discuss Your Next Property Decision"
-        description="Connect with Founder & CEO Zulnurain Mustafa and our senior advisory team. We provide high-value domestic investors and Overseas Pakistanis with transparent, fiduciary guidance."
+        description="Connect directly with our senior advisory desk. Authorized Partners of ABS Developers, Etihad Town (Phases 1–5) & Urban City Lahore — serving domestic and Overseas Pakistani investors."
         breadcrumbs={[{ label: 'Contact' }]}
       />
 
@@ -53,14 +58,30 @@ export default function ContactPage() {
                 <h3 className="text-xl font-bold text-navy dark:text-ivory mb-1">
                   Advisory Channels
                 </h3>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-6">
-                  {contactDetails.brandName} • {contactDetails.partnerStatus}
-                </p>
+                <div className="mb-6 pt-1 border-b border-black/5 dark:border-white/5 pb-4">
+                  <p className="text-[11px] font-semibold text-gold uppercase tracking-wider mb-1.5">
+                    Authorized Partner:
+                  </p>
+                  <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-neutral-600 dark:text-neutral-300">
+                    <li className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                      <span>ABS Developers</span>
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                      <span>Urban City Lahore</span>
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                      <span>Etihad Town</span>
+                    </li>
+                  </ul>
+                </div>
 
                 <div className="space-y-4 text-xs sm:text-sm">
-                  {/* WhatsApp Direct — Zulnurain Mustafa */}
+                  {/* Company WhatsApp */}
                   <a
-                    href={`https://wa.me/${contactDetails.whatsappNumber}?text=Hello%20Zulnurain%20Mustafa,%20I%20would%20like%20to%20consult%20on%20MBS%20Properties%20portfolio.`}
+                    href={`https://wa.me/${contactDetails.companyWhatsapp}?text=Hello%20MBS%20Properties,%20I%20would%20like%20to%20consult%20on%20your%20portfolio.`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-3.5 rounded bg-gold/10 border border-gold/40 flex items-center justify-between text-navy dark:text-ivory hover:bg-gold/20 transition-colors group"
@@ -68,9 +89,9 @@ export default function ContactPage() {
                     <div className="flex items-center gap-3">
                       <MessageSquare className="w-5 h-5 text-gold shrink-0" />
                       <div>
-                        <p className="font-semibold">{contactDetails.founderAndCeo} — {contactDetails.founderTitle}</p>
+                        <p className="font-semibold">MBS Properties — Company Line</p>
                         <p className="text-xs text-neutral-500 dark:text-neutral-400 font-mono">
-                          {contactDetails.phoneDisplay}
+                          {contactDetails.companyWhatsappDisplay}
                         </p>
                       </div>
                     </div>
@@ -100,27 +121,45 @@ export default function ContactPage() {
                     </span>
                   </a>
 
-                  {/* Telephone Line */}
-                  <div className="flex items-start gap-3 p-3 rounded bg-neutral-50 dark:bg-[#071522]">
+                  {/* Telephone Lines */}
+                  <div className="flex items-start gap-3 p-3.5 rounded bg-neutral-50 dark:bg-[#071522] border border-black/5 dark:border-white/5">
                     <Phone className="w-4 h-4 text-gold shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    <div className="w-full">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-gold mb-2">
                         Principal Advisory Desk
                       </p>
-                      <div className="flex flex-col sm:flex-row sm:gap-4 mt-0.5">
-                        <a
-                          href={`tel:${contactDetails.phonePrimary}`}
-                          className="font-semibold text-navy dark:text-ivory hover:text-gold transition-colors text-xs font-mono"
-                        >
-                          Zulnurain: {contactDetails.phoneDisplay}
-                        </a>
-                        <a
-                          href={`tel:${contactDetails.partnerPhonePrimary}`}
-                          className="font-semibold text-navy dark:text-ivory hover:text-gold transition-colors text-xs font-mono"
-                        >
-                          Mian Qasim: {contactDetails.partnerPhoneDisplay}
-                        </a>
-                      </div>
+                      <ul className="space-y-1.5 text-xs">
+                        <li className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                          <span className="text-neutral-500 dark:text-neutral-400">Mobile:</span>
+                          <a
+                            href={`tel:${contactDetails.companyMobile}`}
+                            className="font-semibold text-navy dark:text-ivory hover:text-gold transition-colors font-mono"
+                          >
+                            {contactDetails.companyMobileDisplay}
+                          </a>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                          <span className="text-neutral-500 dark:text-neutral-400">Landline:</span>
+                          <a
+                            href="tel:04236438442"
+                            className="font-semibold text-navy dark:text-ivory hover:text-gold transition-colors font-mono"
+                          >
+                            {contactDetails.landlineDisplay}
+                          </a>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                          <span className="text-neutral-500 dark:text-neutral-400">Mian Qasim:</span>
+                          <a
+                            href={`tel:${contactDetails.partnerPhonePrimary}`}
+                            className="font-semibold text-navy dark:text-ivory hover:text-gold transition-colors font-mono"
+                          >
+                            {contactDetails.partnerPhoneDisplay}
+                          </a>
+                        </li>
+                      </ul>
                     </div>
                   </div>
 
@@ -172,43 +211,6 @@ export default function ContactPage() {
                   </div>
                 </div>
               </div>
-
-              {/* Official Social Media Channels & Video Desk */}
-              <div className="p-8 rounded-sm bg-white dark:bg-[#0B1F33] border border-black/8 dark:border-white/10 shadow-sm">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] uppercase tracking-[0.24em] font-semibold text-gold">
-                    DIGITAL PRESENCE & MEDIA
-                  </span>
-                  <Share2 className="w-3.5 h-3.5 text-gold" />
-                </div>
-                <h3 className="text-xl font-bold text-navy dark:text-ivory mb-2">
-                  Official Channels
-                </h3>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-5 leading-relaxed">
-                  Verify our developmental coverage, on-ground video tours, and corporate disclosures across verified profiles:
-                </p>
-                <SocialLinks variant="card" />
-              </div>
-
-              {/* Physical Base & Overseas Liaison */}
-              <div className="p-8 rounded-sm bg-white dark:bg-[#0B1F33] border border-black/8 dark:border-white/10 shadow-sm">
-                <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-gold block mb-2">
-                  Headquarters & Desks
-                </span>
-                <h3 className="text-xl font-bold text-navy dark:text-ivory mb-6">
-                  Advisory Presence
-                </h3>
-
-                <div className="space-y-5">
-                  {internationalDesks.map((desk) => (
-                    <div key={desk.region} className="border-l-2 border-gold/50 pl-3 text-xs">
-                      <p className="font-bold text-navy dark:text-ivory">{desk.region}</p>
-                      <p className="text-neutral-500 dark:text-neutral-400 font-mono mt-0.5">{desk.city}</p>
-                      <p className="text-neutral-600 dark:text-neutral-300 mt-1 font-light">{desk.address}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
 
             {/* Right Column: Confidential Form */}
@@ -216,6 +218,103 @@ export default function ContactPage() {
               <ConsultationForm className="shadow-xl" />
             </div>
           </div>
+
+          {/* Balanced Full-Width Row Below: Leadership + Digital Media + Global Client Desk */}
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+            {/* Institutional & Civic Credentials */}
+            <div className="p-7 rounded-sm bg-white dark:bg-[#0B1F33] border border-gold/30 dark:border-gold/25 shadow-sm flex flex-col justify-between">
+              <div>
+                <span className="text-[10px] uppercase tracking-[0.24em] font-semibold text-gold block mb-2">
+                  INSTITUTIONAL LEADERSHIP
+                </span>
+                <h3 className="text-lg font-bold text-navy dark:text-ivory mb-1">
+                  {contactDetails.founderAndCeo}
+                </h3>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-4">
+                  {contactDetails.founderTitle} — MBS Properties
+                </p>
+                <ul className="space-y-2 mb-4 text-xs text-neutral-700 dark:text-neutral-200">
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 mt-1.5 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                    <span className="font-semibold text-gold-700 dark:text-gold">Member, Lahore Chamber of Commerce &amp; Industry (LCCI)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 mt-1.5 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                    <span className="font-medium">Member, Pakistan Youth Parliament</span>
+                  </li>
+                </ul>
+              </div>
+              <p className="text-xs text-neutral-600 dark:text-neutral-300 pt-4 border-t border-black/5 dark:border-white/10 leading-relaxed">
+                Zulnurain Mustafa is a distinguished member of the Lahore Chamber of Commerce &amp; Industry (LCCI) and a recognized member of the Pakistan Youth Parliament, combining commercial acumen with civic leadership.
+              </p>
+            </div>
+
+            {/* Official Social Media Channels & Video Desk */}
+            <div className="p-7 rounded-sm bg-white dark:bg-[#0B1F33] border border-black/8 dark:border-white/10 shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] uppercase tracking-[0.24em] font-semibold text-gold">
+                    DIGITAL PRESENCE &amp; MEDIA
+                  </span>
+                  <Share2 className="w-3.5 h-3.5 text-gold" />
+                </div>
+                <h3 className="text-lg font-bold text-navy dark:text-ivory mb-2">
+                  Official Channels
+                </h3>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-5 leading-relaxed">
+                  Verify our developmental coverage, on-ground video tours, and corporate disclosures across verified profiles:
+                </p>
+              </div>
+              <SocialLinks variant="card" />
+            </div>
+
+            {/* Overseas Pakistani Concierge & Legal Verification Card */}
+            <div className="p-7 rounded-sm bg-white dark:bg-[#0B1F33] border border-gold/30 dark:border-gold/25 shadow-sm flex flex-col justify-between md:col-span-2 lg:col-span-1">
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-gold">
+                    GLOBAL CLIENT DESK
+                  </span>
+                  <ShieldCheck className="w-4 h-4 text-gold" />
+                </div>
+                <h3 className="text-lg font-bold text-navy dark:text-ivory mb-3">
+                  Overseas Pakistani Remote Concierge
+                </h3>
+                <ul className="space-y-2.5 text-xs text-neutral-600 dark:text-neutral-300">
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 mt-1.5 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                    <span>Dedicated Virtual Video Consultations for GCC, UK, Europe &amp; North America</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 mt-1.5 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                    <span>SBP Roshan Digital Account (RDA) &amp; direct-to-developer banking verification</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 mt-1.5 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                    <span>
+                      {legalCredentials.legalEntityName} — SECP CUIN <strong className="font-mono text-navy dark:text-gold">{legalCredentials.secpCuin}</strong> &amp; FBR NTN <strong className="font-mono text-navy dark:text-gold">{legalCredentials.fbrNtn}</strong>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              <div className="mt-5 pt-4 border-t border-black/10 dark:border-white/10">
+                <Link
+                  href="/credentials"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-gold hover:underline uppercase tracking-wider"
+                >
+                  <span>Verify SECP &amp; FBR Registration</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <DynamicYouTubeSlot
+            slotKey="overseas-desk"
+            eyebrow="Overseas Desk Video Briefing"
+            heading="Overseas Pakistani Remote Concierge & Safe Investing Guide"
+            className="mt-12"
+          />
         </div>
       </section>
     </>

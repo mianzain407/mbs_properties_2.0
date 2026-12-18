@@ -13,22 +13,25 @@ export default function ProjectsPage() {
 
   const filterTabs = [
     'All',
+    'ABS Developers',
+    'Urban City Lahore',
+    'Etihad Town',
     'Residential',
     'Commercial',
-    'Mixed Use',
-    'Investment Opportunities',
   ];
 
   const filteredProjects = projects.filter((project) => {
     let matchesCategory = true;
-    if (selectedFilter === 'Residential') {
+    if (selectedFilter === 'ABS Developers') {
+      matchesCategory = project.developer === 'ABS Developers';
+    } else if (selectedFilter === 'Urban City Lahore') {
+      matchesCategory = project.developer === 'Urban City Lahore';
+    } else if (selectedFilter === 'Etihad Town') {
+      matchesCategory = project.developer === 'Etihad Town';
+    } else if (selectedFilter === 'Residential') {
       matchesCategory = project.assetClass.includes('Residential');
     } else if (selectedFilter === 'Commercial') {
-      matchesCategory = project.assetClass.includes('Commercial');
-    } else if (selectedFilter === 'Mixed Use') {
-      matchesCategory = project.assetClass.includes('Mixed-Use') || project.assetClass.includes('Retail');
-    } else if (selectedFilter === 'Investment Opportunities') {
-      matchesCategory = true; // all curated projects are investment opportunities
+      matchesCategory = project.assetClass.includes('Commercial') || project.assetClass.includes('Retail');
     }
 
     const matchesSearch =
@@ -85,14 +88,30 @@ export default function ProjectsPage() {
           </div>
 
           {/* Results Summary */}
-          <div className="flex items-center justify-between mb-8 text-xs text-neutral-500 dark:text-neutral-400">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 text-xs text-neutral-500 dark:text-neutral-400">
             <span>
               Showing {filteredProjects.length} Verified {filteredProjects.length === 1 ? 'Opportunity' : 'Opportunities'}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-gold font-medium">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              Authorized ABS Developers Portfolio
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-gold font-semibold text-[11px] uppercase tracking-wider">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                Authorized Partner:
+              </span>
+              <ul className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-navy dark:text-ivory font-medium">
+                <li className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                  <span>ABS Developers</span>
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                  <span>Urban City Lahore</span>
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0 shadow-[0_0_6px_rgba(200,164,93,0.8)]" />
+                  <span>Etihad Town</span>
+                </li>
+              </ul>
+            </div>
           </div>
 
           {/* Projects Grid */}

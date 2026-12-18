@@ -50,6 +50,18 @@ export interface ProjectPaymentPlan {
   tiers?: PaymentPlanTier[];
 }
 
+export interface ProjectTower {
+  name: string;
+  tagline: string;
+  storeys: string;
+  height?: string;
+  status: string;
+  description: string;
+  image: string;
+  highlights: string[];
+  unitTypes: string[];
+}
+
 export interface Project {
   id: string;
   slug: string;
@@ -60,7 +72,7 @@ export interface Project {
   location: ProjectLocation;
   assetClass: AssetClass;
   status: ProjectStatus;
-  completionYear: string;
+  completionYear?: string;
   indicativePriceRange: string;
   heroImage: string;
   gallery: string[];
@@ -72,6 +84,7 @@ export interface Project {
   architecturalHighlights: string[];
   specifications: ProjectSpecifications;
   paymentPlan?: ProjectPaymentPlan;
+  towers?: ProjectTower[];
   featured: boolean;
 }
 

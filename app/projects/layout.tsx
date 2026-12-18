@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     url: 'https://www.mbsproperties.co/projects',
     images: [
       {
-        url: '/projects/burj-quaid-snug.png',
+        url: '/projects/burj-quaid-snug.jpg',
         width: 810,
         height: 967,
         alt: 'Burj Quaid & Benchmark ABS Projects - MBS Properties',

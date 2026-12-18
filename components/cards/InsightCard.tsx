@@ -12,6 +12,7 @@ export function InsightCard({ insight }: { insight: Insight }) {
           src={insight.heroImage}
           alt={insight.title}
           fill
+          unoptimized={insight.heroImage.startsWith('/')}
           sizes="(max-width: 768px) 100vw, 50vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
@@ -55,7 +56,7 @@ export function InsightCard({ insight }: { insight: Insight }) {
             Advisory Briefing
           </span>
           <Link
-            href="/insights"
+            href={`/insights/${insight.slug}`}
             className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-navy dark:text-ivory group-hover:text-gold transition-colors"
           >
             <span>Read Briefing</span>
